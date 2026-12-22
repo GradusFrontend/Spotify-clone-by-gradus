@@ -50,57 +50,54 @@ export default function Player(params) {
     }
 
 
-    function nextTrack() {
-        const curr_track = playlist_ctx[track.index + 1]
-        const next_track = {
-            img: curr_track.track.album.images[0].url,
-            name: curr_track.track.name,
-            singers: artistsString(curr_track.track.artists),
-            duration: toMinutes(curr_track.track.duration_ms),
-            album: curr_track.track.album.name,
-            date: curr_track.track.release_date,
-            src: curr_track.track.preview_url,
-            index: track.index + 1,
+    function playByIndex(index) {
+        const item = track && playlist_ctx[index]
+        if (!item) return false
+
+        // playlists wrap each track in { track }, top tracks come unwrapped
+        const next = item.track || item
+        setTrack({
+            img: next.album.images[0]?.url,
+            name: next.name,
+            singers: artistsString(next.artists),
+            duration: toMinutes(next.duration_ms),
+            album: next.album.name,
+            date: next.album.release_date,
+            src: next.preview_url,
+            index,
             isPlaying: true
-        }
-        setTrack(next_track)
+        })
+        return true
     }
+
+    function nextTrack() {
+        return playByIndex(track?.index + 1)
+    }
+
     function prevTrack() {
-        const curr_track = playlist_ctx[track.index - 1]
-        const prev_track = {
-            img: curr_track.track.album.images[0].url,
-            name: curr_track.track.name,
-            singers: artistsString(curr_track.track.artists),
-            duration: toMinutes(curr_track.track.duration_ms),
-            album: curr_track.track.album.name,
-            date: curr_track.track.release_date,
-            src: curr_track.track.preview_url,
-            index: track.index - 1,
-            isPlaying: true
-        }
-        setTrack(prev_track)
+        return playByIndex(track?.index - 1)
     }
 
 
     return (
 
-        <section className="fixed left-0 right-0 bottom-0 h-[116px] bg-[#181818] z-10 flex items-center justify-between p-5" >
-            <div className="flex items-center gap-4 " >
+        <section className="fixed left-0 right-0 bottom-16 lg:bottom-0 lg:h-[116px] bg-[#181818] z-10 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2 lg:p-5" >
+            <div className="flex items-center gap-3 lg:gap-4 flex-1 lg:flex-none min-w-0" >
                 <img
-                    className="w-[65px] h-[65px] rounded"
+                    className="w-11 h-11 lg:w-[65px] lg:h-[65px] rounded"
                     src={track?.img}
                     alt=""
                 />
-                <div className="text-white flex flex-col items-start w-[150px]" >
-                    <span>{track?.name}</span>
-                    <span>{track?.singers}</span>
+                <div className="text-white flex flex-col items-start min-w-0 flex-1 text-sm lg:text-base lg:flex-none lg:w-[150px]" >
+                    <span className="max-w-full truncate lg:whitespace-normal">{track?.name}</span>
+                    <span className="max-w-full truncate lg:whitespace-normal text-[#a7a7a7] lg:text-white">{track?.singers}</span>
                 </div>
-                <button className="text-white" >
+                <button className="text-white hidden lg:block" >
                     <FaRegArrowAltCircleDown size={18} />
                 </button>
             </div>
 
-            <div className="flex items-center flex-col justify-center gap-2" >
+            <div className="contents lg:flex items-center flex-col justify-center gap-2" >
                 <audio
                     controls
                     hidden
@@ -110,7 +107,7 @@ export default function Player(params) {
                         setCurrTime(e.target.currentTime);
                     }}
                     onEnded={(e) => {
-                        nextTrack()
+                        if (!nextTrack()) setPlay(false)
                     }}
                 />
                 <div className="flex items-center gap-2" >
@@ -136,8 +133,8 @@ export default function Player(params) {
                         <MdSkipNext size={24} />
                     </button>
                 </div>
-                <div className="w-full flex items-center gap-2 text-[#c4c4c4]" >
-                    <span>00:{Math.round(currTime)}</span>
+                <div className="w-full flex items-center gap-2 text-xs lg:text-base text-[#c4c4c4]" >
+                    <span>00:{String(Math.round(currTime)).padStart(2, '0')}</span>
                     <input
                         onChange={(e) => {
                             updatePlayTime(e.target.value);
@@ -146,12 +143,12 @@ export default function Player(params) {
                         value={Math.round(currTime)}
                         min={0}
                         max={30}
-                        className="custom-range w-[630px]"
+                        className="custom-range w-full lg:w-[630px]"
                     />
                     <span>00:30</span>
                 </div>
             </div>
-            <div>
+            <div className="hidden lg:block">
                 <button></button>
                 <div className="flex items-center gap-2">
                     <IoVolumeHigh color="white" size={24} />

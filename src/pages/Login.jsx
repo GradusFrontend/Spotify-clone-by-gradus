@@ -8,7 +8,7 @@ function Login() {
     let url = `${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URL}&response_type=${RESPONSE_TYPE}&scope=user-read-recently-played,user-top-read,playlist-modify-public`
     return ( 
         <main className=" w-screen h-screen flex items-center justify-center">
-            <section className="flex items-center flex-col gap-6 w-[400px] text-white">
+            <section className="flex items-center flex-col gap-6 w-[400px] max-w-full px-4 text-center text-white">
                 <img className="w-[50%] object-contain" src="/icons/big-logo.svg" alt="logo" />
                 <h2 className="text-3xl">Войти с помощью Spotify</h2>
                 <a href={url}>
