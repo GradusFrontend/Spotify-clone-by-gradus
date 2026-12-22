@@ -4,32 +4,18 @@ import { TiHome } from "react-icons/ti";
 import { AiFillHome } from "react-icons/ai";
 import { CiSearch } from "react-icons/ci";
 import { BiLibrary } from "react-icons/bi";
-import { Link, Outlet, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 import Player from "../components/Player";
+import { isLoggedIn } from "../helpers/auth";
 
 
 export default function Layout() {
-    const [token, setToken] = useState('')
     const navigate = useNavigate()
-    
-    useEffect(() => {
-        let token = localStorage.getItem('token')
-        let hash = location.hash
-    
-        if(!token && hash) {
-            token = hash.split('=')[1].split('&')[0]
-            location.href = ''
-            localStorage.setItem('token', token)
-        }
 
-        setToken(token)
-    }, [])
-
-    if(!token) {
-        navigate('/login')
+    if (!isLoggedIn()) {
+        return <Navigate to="/login" replace />
     }
-    
+
     return (
         <>
             <header className="w-full flex justify-between items-center px-4 lg:pl-[340px] lg:pr-10 py-3 lg:py-5 z-10">

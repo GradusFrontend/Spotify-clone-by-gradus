@@ -3,7 +3,7 @@ import { LuClock3 } from "react-icons/lu";
 import { RxDotsHorizontal } from "react-icons/rx";
 import Track from "../components/Track";
 import { useContext, useEffect, useRef, useState } from "react";
-import axios from "axios";
+import api from "../helpers/api";
 import { PLaylistContext } from "../context/PlaylistCTX";
 import { artistsString, getAverageRGB, toMinutes } from "../helpers/utils";
 
@@ -16,16 +16,10 @@ function Library() {
     const img_ref = useRef(null)
 
     useEffect(() => {
-        const token = localStorage.getItem('token')
-        const URL = import.meta.env.VITE_API_URL
         setUser(JSON.parse(localStorage.getItem(user)))
         console.log(user);
 
-        axios.get(`${URL}/me/top/tracks`, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        })
+        api.get(`/me/top/tracks`)
             .then(res => {
                 setPlaylist(res.data.items)
                 setPLaylist_ctx(res.data.items)

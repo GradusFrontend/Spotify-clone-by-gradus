@@ -5,16 +5,13 @@ import MiniTrack from "../components/MiniTrack";
 import Singer from "../components/Singer";
 import MultiCard from "../components/MultiCard";
 import { useState } from "react";
-import axios from "axios";
+import api from "../helpers/api";
 import { artistsString, toMinutes } from "../helpers/utils";
 import { Link } from "react-router-dom";
 
 
 
 function Search() {
-    const URL = import.meta.env.VITE_API_URL
-    const token = localStorage.getItem('token')
-
     const [results, setResults] = useState(null)
 
     return (
@@ -25,11 +22,7 @@ function Search() {
                     <input
                         onKeyUp={(e) => {
                             if (e.target.value.trim().length >= 1) {
-                                axios.get(`${URL}/search?q=${e.target.value}&type=album%2Cplaylist%2Ctrack%2Cartist%2Cshow&limit=5`, {
-                                    headers: {
-                                        Authorization: `Bearer ${token}`
-                                    }
-                                })
+                                api.get(`/search?q=${encodeURIComponent(e.target.value)}&type=album%2Cplaylist%2Ctrack%2Cartist%2Cshow&limit=5`)
                                     .then(res => {
                                         setResults(res.data)
                                     })

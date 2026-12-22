@@ -2,24 +2,18 @@ import { useEffect, useState } from "react"
 import MultiCard from "../components/MultiCard"
 import Recomendation from "../components/Recomendation"
 import Layout from "../layout/Layout"
-import axios from "axios"
+import api from "../helpers/api"
 import { Link } from "react-router-dom"
 
 
 function Home() {
-    const token = localStorage.getItem('token')
-    const URL = import.meta.env.VITE_API_URL
     const [playlists, setPlaylists] = useState([])
     const [user, setUser] = useState({})
     const [recomendations, setRecomendations] = useState([])
 
 
     useEffect(() => {
-        axios.get(URL + '/me/playlists', {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        })
+        api.get('/me/playlists')
             .then(res => {
                 setPlaylists(res.data.items)
             })
@@ -33,11 +27,7 @@ function Home() {
         //         localStorage.setItem('user', JSON.stringify(res.data))
         //     })
 
-        axios.get(URL + '/me', {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        })
+        api.get('/me')
             .then(res => {
                 setUser(res.data)
             })
@@ -51,11 +41,7 @@ function Home() {
                 
         //     })
 
-        axios.get(URL + '/browse/featured-playlists', {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        })
+        api.get('/browse/featured-playlists')
             .then(res => {
                 setRecomendations(res.data.playlists.items)
             })
