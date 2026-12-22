@@ -5,31 +5,24 @@ import MiniTrack from "../components/MiniTrack";
 import Singer from "../components/Singer";
 import MultiCard from "../components/MultiCard";
 import { useState } from "react";
-import axios from "axios";
+import api from "../helpers/api";
 import { artistsString, toMinutes } from "../helpers/utils";
 import { Link } from "react-router-dom";
 
 
 
 function Search() {
-    const URL = import.meta.env.VITE_API_URL
-    const token = localStorage.getItem('token')
-
     const [results, setResults] = useState(null)
 
     return (
         <>
-            <div className="searchInpBox text-white bg-[#2a2a2a] rounded-full flex items-center justify-between w-[30%] px-2.5 absolute top-3 left-[430px]">
-                <div className="right flex items-center gap-2">
+            <div className="searchInpBox text-white bg-[#2a2a2a] rounded-full flex items-center justify-between mx-4 lg:mx-0 lg:w-[30%] px-2.5 lg:absolute lg:top-3 lg:left-[430px]">
+                <div className="right flex flex-1 lg:flex-initial items-center gap-2">
                     <CiSearch color="white" size={21} />
                     <input
                         onKeyUp={(e) => {
                             if (e.target.value.trim().length >= 1) {
-                                axios.get(`${URL}/search?q=${e.target.value}&type=album%2Cplaylist%2Ctrack%2Cartist%2Cshow&limit=5`, {
-                                    headers: {
-                                        Authorization: `Bearer ${token}`
-                                    }
-                                })
+                                api.get(`/search?q=${encodeURIComponent(e.target.value)}&type=album%2Cplaylist%2Ctrack%2Cartist%2Cshow&limit=5`)
                                     .then(res => {
                                         setResults(res.data)
                                     })
@@ -43,9 +36,9 @@ function Search() {
             {
                 results ? (
                     <>
-                        <main className="pl-[345px] h-fit mr-10 mt-6 text-white flex gap-5 justify-between">
-                            <section className="w-[40%]">
-                                <h2 className="text-3xl font-bold mb-5">Лучший результат</h2>
+                        <main className="px-4 lg:pl-[345px] lg:pr-0 h-fit lg:mr-10 mt-6 text-white flex flex-col lg:flex-row gap-8 lg:gap-5 justify-between">
+                            <section className="w-full lg:w-[40%]">
+                                <h2 className="text-2xl lg:text-3xl font-bold mb-5">Лучший результат</h2>
                                 <BestResult
                                     img={results.tracks.items[0].album.images[0]?.url}
                                     name={results.tracks.items[0].name}
@@ -59,8 +52,8 @@ function Search() {
                                 />
                             </section>
 
-                            <section className="result_tracks w-[60%]">
-                                <h2 className="text-3xl font-bold mb-5">Треки</h2>
+                            <section className="result_tracks w-full lg:w-[60%]">
+                                <h2 className="text-2xl lg:text-3xl font-bold mb-5">Треки</h2>
                                 <div className="results flex flex-col">
                                     {
                                         results.tracks.items.slice(1, results.tracks.items.length + 1).map((item, idx) => (
@@ -82,10 +75,10 @@ function Search() {
                             </section>
                         </main>
 
-                        <section className="songers pl-[345px] mt-8 text-white">
-                            <h2 className="text-3xl font-bold mb-5">Исполнители</h2>
+                        <section className="songers px-4 lg:pl-[345px] lg:pr-0 mt-8 text-white">
+                            <h2 className="text-2xl lg:text-3xl font-bold mb-5">Исполнители</h2>
 
-                            <div className="singers grid grid-cols-5">
+                            <div className="singers grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                                 {
                                     results.artists.items.map((item, idx) => (
 
@@ -100,10 +93,10 @@ function Search() {
                             </div>
                         </section>
 
-                        <section className="albums pl-[345px] mt-8 text-white">
-                            <h2 className="text-3xl font-bold mb-5">Альбомы</h2>
+                        <section className="albums px-4 lg:pl-[345px] lg:pr-0 mt-8 text-white">
+                            <h2 className="text-2xl lg:text-3xl font-bold mb-5">Альбомы</h2>
 
-                            <div className="albums_grid grid grid-cols-5">
+                            <div className="albums_grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                                 {
                                     results.albums.items.map((item, idx) => (
                                         <Link to={'/playlist/' + item.id}>
@@ -119,10 +112,10 @@ function Search() {
                             </div>
                         </section>
 
-                        <section className="playlists pl-[345px] mt-8 text-white">
-                            <h2 className="text-3xl font-bold mb-5">Плейлисты</h2>
+                        <section className="playlists px-4 lg:pl-[345px] lg:pr-0 mt-8 text-white">
+                            <h2 className="text-2xl lg:text-3xl font-bold mb-5">Плейлисты</h2>
 
-                            <div className="playlists_grid grid grid-cols-5">
+                            <div className="playlists_grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                                 {
                                     results.playlists.items.map((item, idx) => (
                                         <Link to={'/playlist/' + item.id}>
@@ -139,10 +132,10 @@ function Search() {
                             </div>
                         </section>
 
-                        <section className="podcasts pl-[345px] mt-8 text-white mb-[150px]">
-                            <h2 className="text-3xl font-bold mb-5">Подкасты</h2>
+                        <section className="podcasts px-4 lg:pl-[345px] lg:pr-0 mt-8 text-white">
+                            <h2 className="text-2xl lg:text-3xl font-bold mb-5">Подкасты</h2>
 
-                            <div className="podcasts_grid grid grid-cols-5">
+                            <div className="podcasts_grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                                 {
                                     results.shows.items.map((item, idx) => (
                                         <Link to={'/playlist/' + item.id}>
@@ -160,8 +153,8 @@ function Search() {
                         </section>
                     </>
                 ) : (
-                    <div className="pl-[340px] mt-10 text-white w-[90%] flex justify-center">
-                        <h2 className="text-4xl font-semibold">Попробуйте что-нибудь найти</h2>
+                    <div className="px-4 lg:pl-[340px] lg:pr-0 mt-10 text-white text-center lg:text-left lg:w-[90%] flex justify-center">
+                        <h2 className="text-2xl lg:text-4xl font-semibold">Попробуйте что-нибудь найти</h2>
                     </div>
                 )
             }

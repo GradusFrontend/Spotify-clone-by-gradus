@@ -1,22 +1,13 @@
-export function toMinutes(num) {
-    let duration = num / 60000
+export function toMinutes(ms) {
+    const totalSeconds = Math.floor(ms / 1000)
+    const minutes = Math.floor(totalSeconds / 60)
+    const seconds = String(totalSeconds % 60).padStart(2, '0')
 
-    return ((duration.toFixed(2)).split('.').join(':'));
+    return `${minutes}:${seconds}`
 }
 
 export function artistsString(arr) {
-    let str = ''
-
-    if (arr.length > 1) {
-        arr.forEach(element => {
-            str += `${element.name}, `
-        });
-
-    } else {
-        str = arr[0].name
-    }
-    
-    return str.slice(0, -1)
+    return arr.map(artist => artist.name).join(', ')
 }
 
 export function getAverageRGB(imgEl) {

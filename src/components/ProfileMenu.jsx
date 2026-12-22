@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { RxExternalLink } from "react-icons/rx";
 import { TiArrowSortedDown } from "react-icons/ti";
+import { logout } from "../helpers/auth";
 
 
 
@@ -22,7 +23,7 @@ export default function ProfileMenu() {
             {
                 isOpen ? (
 
-                    <div className="w-60 p-4 bg-[#282828] absolute right-10 top-[70px] rounded-md">
+                    <div className="w-60 p-4 bg-[#282828] absolute z-20 right-4 lg:right-10 top-[70px] rounded-md">
                         <ul className="text-white text-xl font-medium flex flex-col gap-5">
                             <li className="flex items-center justify-between cursor-pointer">
                                 <span>Account</span>
@@ -33,8 +34,7 @@ export default function ProfileMenu() {
                             </li>
                             <li
                                 onClick={() => {
-                                    localStorage.removeItem('token')
-                                    localStorage.removeItem('user')
+                                    logout()
                                     location.reload()
                                 }}
                                 className="flex items-center justify-between cursor-pointer">
